@@ -16,6 +16,12 @@
          key: 245404A11575A55D6A41107E2D52D4ACE85C11F6
          link: https://keyserver.ubuntu.com/pks/lookup?search=245404A11575A55D6A41107E2D52D4ACE85C11F6&fingerprint=on&op=index
          fingerprint: 2454 04A1 1575 A55D 6A41  107E 2D52 D4AC E85C 11F6
+         invalidated: 2026-12-01
+         invalidated-reason: Superseded by nistp384/C55D797425EE5359
+       - id: nistp384/C55D797425EE5359
+         key: D3DB498550668BE55CD468EBC55D797425EE5359
+         link: https://keys.openpgp.org/vks/v1/by-fingerprint/D3DB498550668BE55CD468EBC55D797425EE5359
+         fingerprint: D3DB 4985 5066 8BE5 5CD4  68EB C55D 7974 25EE 5359
 - contributor: hpehl
   name: "Harald Pehl"
   bio: "Harald is a software engineer at IBM working on management capabilities of WildFly. He is currently leading the management console (HAL)."
