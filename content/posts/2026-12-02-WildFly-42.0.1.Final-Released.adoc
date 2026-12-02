@@ -1,0 +1,41 @@
+---
+layout: post
+title: "WildFly 42.0.1 is released!"
+date: 2026-12-02
+tags: announcement release
+synopsis: WildFly 42.0.1.Final is now available for download.
+description: WildFly 42.0.1.Final is now available for download. The release includes security fixes, and this announcement describes a workaround for an OpenTelemetry issue.
+author: kkhan
+---
+
+WildFly 42.0.1.Final is now available link:https://wildfly.org/downloads[for download].
+
+The full release notes are available on GitHub for link:https://github.com/wildfly/wildfly/releases/tag/42.0.1.Final[WildFly 42.0.1.Final] and the included link:https://github.com/wildfly/wildfly-core/releases/tag/34.0.1.Final[WildFly Core 34.0.1.Final].
+
+== Security fixes
+
+* Jackson 2.21.8 addresses CVE-2026-110879, and Apache WSS4J 4.0.3 addresses CVE-2026-115690. See link:https://redhat.atlassian.net/browse/WFLY-22365[WFLY-22365] and link:https://redhat.atlassian.net/browse/WFLY-22461[WFLY-22461].
+* Mojarra 4.1.21 includes fixes for facelet URL handling (link:https://github.com/eclipse-ee4j/mojarra/pull/5907[CVE-2026-46581]) and reflected cross-site scripting in URL client window mode (link:https://www.cve.org/CVERecord?id=CVE-2026-120421[CVE-2026-120421]).
+* RESTEasy 7.0.6.Final fixes CVE-2026-120971. The default exception mapper now returns HTTP 500 with an empty response body for unhandled exceptions. See the link:https://resteasy.dev/2026/11/09/releases/[RESTEasy release announcement].
+* The Undertow WebSocket integration now caps decompression buffer size, addressing CVE-2026-5680. See link:https://redhat.atlassian.net/browse/WFLY-22510[WFLY-22510].
+* IIOP fixes tighten deserialization (CVE-2026-15564) and client identity checks (CVE-2026-114488) and complete the earlier fix for remote class loading (CVE-2026-84725). See link:https://redhat.atlassian.net/browse/WFLY-22413[WFLY-22413], link:https://redhat.atlassian.net/browse/WFLY-22423[WFLY-22423] and link:https://redhat.atlassian.net/browse/WFLY-22422[WFLY-22422].
+* WildFly Core 34.0.1.Final addresses CVE-2026-19610 and CVE-2026-12977 and upgrades Bouncy Castle to 1.87, which includes several CVE fixes. See the link:https://github.com/wildfly/wildfly-core/releases/tag/34.0.1.Final[WildFly Core release notes] and link:https://github.com/bcgit/bc-java/blob/r1rv87/docs/releasenotes.md#r1rv87[Bouncy Castle release notes].
+* This release includes Netty 4.1.141.Final, which carries forward the security fixes from link:https://github.com/netty/netty/releases/tag/netty-4.1.140.Final[Netty 4.1.140.Final].
+
+== OpenTelemetry known issues
+
+WildFly 42.0.1.Final uses OpenTelemetry Java 1.48.0, which is affected by two denial-of-service vulnerabilities. The WildFly 43.0.0.Beta1 development build uses OpenTelemetry Java 1.66.0. That version includes the fix for oversized `baggage` headers (link:https://github.com/open-telemetry/opentelemetry-java/security/advisories/GHSA-rcgg-9c38-7xpx[CVE-2026-45292]), first released in 1.62.0. Both builds remain affected by the separate `tracestate` parsing issue (link:https://github.com/open-telemetry/opentelemetry-java/security/advisories/GHSA-ccrj-gw8r-854m[CVE-2026-118259]), which is fixed in OpenTelemetry Java 1.67.0.
+
+To mitigate the oversized `baggage` header issue in WildFly 42.0.1.Final, limit request header size on the Undertow listener that receives application traffic and reload the affected servers. For example, these management CLI commands configure an 8 KiB limit on the standard standalone HTTPS listener and reload the server to apply it.
+
+[source,text]
+----
+/subsystem=undertow/server=default-server/https-listener=https:write-attribute(name=max-header-size,value=8192)
+reload
+----
+
+If a reverse proxy terminates TLS and forwards requests to the default HTTP listener, apply the limit to that listener (`http-listener=default`) or enforce it at the proxy. Use the listener name configured for your deployment. The limit applies to all request headers, so check it against legitimate traffic. Limiting header size can also reduce the per-request cost of `tracestate` parsing, and that vulnerability remains until OpenTelemetry is upgraded.
+
+Please share your feedback in the link:https://groups.google.com/g/wildfly[WildFly Google group], on link:https://wildfly.zulipchat.com/#narrow/stream/196266-wildfly-user[Zulip] or in link:https://redhat.atlassian.net/browse/WFLY[Jira].
+
+Enjoy!
