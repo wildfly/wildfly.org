@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "WildFly 42.0.1 is released!"
-date: 2026-12-02
+date: 2026-12-03
 tags: announcement release
 synopsis: WildFly 42.0.1.Final is now available for download.
 description: WildFly 42.0.1.Final is now available for download. The release includes security fixes, and this announcement describes a workaround for an OpenTelemetry issue.

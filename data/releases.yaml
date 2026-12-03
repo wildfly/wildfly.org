@@ -59,7 +59,7 @@
     - name: Release Notes
       items:
         - format: Notes
-          url: https://wildfly.org/news/2026/12/02/WildFly-42-0-1-is-released/
+          url: https://wildfly.org/news/2026/12/03/WildFly-42-0-1-is-released/
 - version: 42.0.0.Final
   version_shortname: 42 Final
   date: 2026-10-22
