@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "halOP 0.6 Released — Universal Search and Model Catalog"
-date: 2026-11-26
+date: 2026-12-10
 tags: hal console management release
 author: hpehl
 description: halOP 0.6 brings universal search, a faceted model catalog, and capability cross-references to the next-gen WildFly management console, powered by the optional Model Graph Tools.
@@ -10,7 +10,7 @@ synopsis: halOP 0.6 brings universal search, a faceted model catalog, and capabi
 
 I'm happy to announce the release of halOP 0.6 — the next milestone of the next-gen WildFly management console. The https://www.wildfly.org/news/2026/09/23/halOP-0-5-0-Released-Next-Gen-WildFly-Management-Console/[0.5.0 announcement] laid out a roadmap, and this release delivers two items from it: *Model Graph Integration* and the *"Jump to" overlay*. Together they change how you find things in the console. Instead of clicking your way through the resource tree, you can now search the entire management model and jump straight to the attribute you're looking for.
 
-The 0.6.x line went through a series of stabilization releases. The latest one, https://github.com/hal/foundation/releases/tag/v0.6.6[0.6.6,window="_blank"], is the version to try.
+The 0.6.x line went through a series of stabilization releases. The latest one, https://github.com/hal/foundation/releases/tag/v0.6.7[0.6.7,window="_blank"], is the version to try.
 
 == Model Graph Tools in Brief
 
