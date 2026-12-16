@@ -1,0 +1,60 @@
+---
+layout: post
+title: "The Road Ahead: Undertow 3"
+date: 2026-12-11
+tags: announcement roadmap undertow
+synopsis: A fresh look at the direction of Undertow 3, built on Eclipse Vert.x and Netty.
+description: A fresh look at the direction of Undertow 3 — building on Eclipse Vert.x and Netty while preserving Undertow's core programming model, and the continued maintenance of the production-ready Undertow 2.4 and Undertow EE releases.
+author: frainone
+---
+
+In our recent link:https://undertow.io/blog/undertow-today-2-4-undertow-ee-security-and-a-refreshed-website/[Undertow Today] undertow.io post,
+we shared how Undertow has evolved across the 2.x release lines — including the modular Undertow EE split in Undertow 2.4,
+ongoing security maintenance, and our refreshed link:https://undertow.io/[undertow.io] website. With that foundation in place, we are
+excited to share a fresh look at the direction of Undertow 3!
+
+If you have followed Undertow over the years, you may remember an earlier exploration of a Netty-based Undertow 3. At the time,
+our team made the deliberate decision to prioritize what users and downstream projects needed most: keeping the Undertow 2.x
+line rock-solid in production, delivering critical security and bug fixes, and advancing Jakarta EE support through Undertow 2.4
+and undertow EE.
+
+With Undertow 2.4 established and Eclipse Vert.x and Netty proven across both WildFly and cloud-native Java, we are now actively
+working on Undertow 3 — building on link:https://vertx.io/[Eclipse Vert.x] and link:https://netty.io/[Netty].
+
+== Why Eclipse Vert.x and Netty?
+
+Rather than maintaining custom low-level transport code in isolation or building a raw Netty backend from scratch, adopting
+link:https://vertx.io[Eclipse Vert.x] and link:https://netty.io[Netty] lets Undertow build on a battle-tested, actively maintained foundation:
+
+  - **Modern Protocol Foundation:** Inheriting HTTP/1.1, HTTP/2, HTTP/3 / QUICK!, WebSocket, and future protocol advancements
+directly from Vert.x and Netty, while streamlining ongoing protocol compliance and security maintenance.
+  - **Flexible Execution Models:** Preserving Undertow's non-blocking event-loop foundation and handler architecture while
+providing clean extension points for custom executors, including modern Java concurrency patterns such as Virtual Threads.
+  - **Broader Ecosystem Convergence:** Standardizing on Vert.x and Netty creates a unified transport foundation across WildFly
+and opens the door for Undertow 3 to be adopted within the Quarkus ecosystem as well.
+
+== Continuity and Current Status
+
+Undertow 3 will carry forward the modular split introduced in 2.4, keeping the core HTTP engine in undertow separate from the
+Jakarta Servlet and WebSocket implementations in Undertow EE. Our approach aims to preserve familiarity where it matters most —
+keeping Undertow's core programming model (HttpHandler composition, HttpServerExchange, routing, and predicates) at the center
+of the design, while surfaces that previously exposed XNIO types directly transition toward Vert.x equivalents alongside clear
+migration guidance.
+
+We are taking an iterative, engineering-first approach. Right now, we have an
+link:https://github.com/fl4via/wildfly-vertx-playground[initial proof-of-concept] validating basic Jakarta Servlet execution over a
+Vert.x and Netty transport inside WildFly, and we are actively exploring core library extraction, integration requirements, and
+performance baselines. Because this work is still in an early stage and we want room to get the details right, specific API
+shapes, protocol scope, and milestone timelines will continue to evolve as implementation progresses.
+
+In the meantime, **Undertow 2.4** and **Undertow EE** (alongside our maintained 2.3.x and 2.2.x branches) remain our supported,
+production-ready releases and will continue receiving regular maintenance and security updates.
+
+== Stay Connected
+
+As the architecture matures, we will open public tracking issues and share design updates and early milestone builds here on
+undertow.io.
+
+If you have questions or want to follow along, join us in our Community channels on
+link:https://wildfly.zulipchat.com/#narrow/stream/174183-undertow[wildfly.zulipchat.com#undertow] or the
+link:https://groups.google.com/g/undertow-dev[undertow-dev Google Group].
