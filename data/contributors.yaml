@@ -182,3 +182,12 @@
       key: 332077B2C2C04732F0A8D473C4C0D99288624CC7
       link: https://keys.openpgp.org/vks/v1/by-fingerprint/332077B2C2C04732F0A8D473C4C0D99288624CC7
       fingerprint: 3320 77B2 C2C0 4732 F0A8  D473 C4C0 D992 8862 4CC7
+- contributor: rawojeda
+  name: "Raul Ojeda Robles"
+  bio: "Raul is a software engineer working on the WildFly application server project, focusing on the security integration provided by the WildFly Elytron project."
+  github: rawojeda
+  signing:
+    - id: rsa4096/EC8E33FCDF032807
+      key: F183C22D5C9AA3743DF32A53EC8E33FCDF032807
+      link: https://keyserver.ubuntu.com/pks/lookup?search=F183C22D5C9AA3743DF32A53EC8E33FCDF032807&fingerprint=on&op=index
+      fingerprint: F183 C22D 5C9A A374 3DF3  2A53 EC8E 33FC DF03 2807
