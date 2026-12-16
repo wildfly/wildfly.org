@@ -1,4 +1,12 @@
 - version: 42.0.1.Final
+  # Java SE Support: content/posts/2026-10-22-WildFly42Released.adoc
+  java_se:
+    standard:
+      recommended: "25"
+      qualified: ["17", "21", "25"]
+    preview:
+      recommended: "25"
+      qualified: ["17", "21", "25"]
   version_shortname: 42.0.1.Final
   date: 2026-12-02
   qualifier: Final
