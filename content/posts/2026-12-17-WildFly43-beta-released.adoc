@@ -1,0 +1,75 @@
+---
+layout: post
+title:  "New WildFly 43 Beta release"
+aliases: [/news/2026/12/17/WildFly43Beta-released/]
+date:   2026-12-17
+tags:   announcement release
+author: darranl
+synopsis: WildFly 43 Beta is now available for download.
+description: WildFly 43 Beta is now available for download.
+---
+
+I am pleased to announce that the WildFly and WildFly Preview 43.0.0.Beta1 releases are now available
+for download at https://wildfly.org/downloads[https://wildfly.org/downloads].
+
+== New and Notable
+
+In WildFly 40 we introduced our HashiCorp Vault integration as a separate feature-pack. With this
+release the link:https://redhat.atlassian.net/browse/WFLY-21717[`hashicorp-vault` subsystem is included in the WildFly distributions at default stability]. This allows you to use credentials held in
+HashiCorp Vault from your WildFly configuration. You can enable the extension and subsystem in an
+existing installation or include the `hashicorp-vault` Galleon layer when provisioning your server.
+The supplied server configurations do not enable the subsystem automatically.
+
+We have also link:https://redhat.atlassian.net/browse/WFLY-21827[promoted Jakarta Data to default stability]. Previously available at community stability, the `jakarta-data` subsystem can now be
+used without changing the server's stability level. Include the `jakarta-data` Galleon layer when
+provisioning, or enable the subsystem in an existing installation, to use repository interfaces
+for data access in your applications.
+
+On the MicroProfile front, this release link:https://redhat.atlassian.net/browse/WFLY-22437[implements MicroProfile 7.2], including MicroProfile JWT 2.2, MicroProfile OpenAPI 4.2 and MicroProfile
+Telemetry 2.2.
+
+There are a number of security features to try out as well:
+
+* At `community` stability, you can now link:https://redhat.atlassian.net/browse/WFCORE-7193[configure Elytron's brute force authentication protection through the management model], including failed
+  authentication limits and lockout intervals.
+* At `preview` stability, we have added link:https://redhat.atlassian.net/browse/WFLY-19269[OCSP stapling support], link:https://redhat.atlassian.net/browse/WFCORE-7565[ACME External Account Binding],
+  and the ability to configure link:https://redhat.atlassian.net/browse/WFCORE-5691[connection and read timeouts] and link:https://redhat.atlassian.net/browse/WFCORE-6793[allowed JWT `jku` values]
+  for Elytron token realms.
+
+Within WildFly Preview we have also link:https://redhat.atlassian.net/browse/WFLY-22299[upgraded to Jakarta RESTful Web Services 5.0] as part of our continuing work towards Jakarta EE 12.
+
+Beyond these features, we have link:https://redhat.atlassian.net/browse/WFLY-20091[improved EJB deployment discovery across a cluster] for applications using the WildFly HTTP Client. Discovery
+can now reflect deployments across the cluster, helping route requests to the appropriate server
+when using a load balancer.
+
+We have continued work on link:https://github.com/wildfly/wildfly-proposals/issues/881[Software Bill of Materials (SBOM) generation], building on the support introduced in WildFly 42.
+The SBOM describes the server artifacts installed during provisioning, including when you provision
+a slimmed server. This release link:https://redhat.atlassian.net/browse/WFLY-22358[corrects missing confidence metadata]
+so tools can import the SBOM with schema validation enabled. The
+link:https://docs.wildfly.org/43/Installation_Guide.html#wildfly_sbom[Installation Guide] also documents
+where to find the SBOM in a server installation or bootable JAR.
+
+This release also includes many bug fixes and component upgrades. Some of the updated components
+include Infinispan 16.3.3, WildFly Clustering 13.0.0.CR3, Micrometer 1.17.3 and WildFly Core
+35.0.0.Beta5. The link:https://redhat.atlassian.net/browse/WFCORE-7465[upgrade to JBoss LogManager 3.x]
+is worth checking if you use custom logging handlers, as handlers extending `ExtHandler` may need
+changes to their locking code.
+
+We encourage you to explore the full list of changes in the official
+link:https://github.com/wildfly/wildfly/releases/tag/43.0.0.Beta1[release notes].
+
+Finally I would like to thank everyone who has contributed to this release, both through direct
+contributions to WildFly and through work on the many projects that make WildFly possible.
+
+== How to Get Involved
+
+This is a *beta release*, so we don't recommend it for production environments. Please take the
+opportunity to try it with your applications and let us know how you get on before the final release.
+
+* *Download WildFly 43 Beta 1* from link:https://wildfly.org/downloads[https://wildfly.org/downloads]
+  or provision a server using the link:https://docs.wildfly.org/wildfly-maven-plugin/[WildFly Maven Plugin].
+* *Report a bug* or enhancement request on our link:https://redhat.atlassian.net/browse/WFLY[issue tracker].
+* *Ask a question* in our link:https://groups.google.com/forum/#!forum/wildfly[Google Group]
+  or reach us on link:https://wildfly.zulipchat.com/[Zulip].
+
+We look forward to hearing your feedback and working together to complete WildFly 43 Final.

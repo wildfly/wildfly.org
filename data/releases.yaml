@@ -59,7 +59,7 @@
     - name: Release Notes
       items:
         - format: Notes
-          url: https://redhat.atlassian.net/projects/WFLY/versions/112105/tab/release-report-all-issues 
+          url: https://wildfly.org/news/2026/12/17/WildFly43Beta-released/
 - version: 42.0.1.Final
   version_shortname: 42.0.1.Final
   date: 2026-12-02
