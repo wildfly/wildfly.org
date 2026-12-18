@@ -1,4 +1,8 @@
 - version: 42.0.1.Final
+  version_shortname: 42.0.1.Final
+  date: 2026-12-02
+  qualifier: Final
+  gpg_key: ed25519/3A0CDC17
   # Java SE Support: content/posts/2026-10-22-WildFly42Released.adoc
   java_se:
     standard:
@@ -7,10 +11,6 @@
     preview:
       recommended: "25"
       qualified: ["17", "21", "25"]
-  version_shortname: 42.0.1.Final
-  date: 2026-12-02
-  qualifier: Final
-  gpg_key: ed25519/3A0CDC17
   link:
     - name: WildFly Distribution
       items:
@@ -69,6 +69,10 @@
         - format: Notes
           url: https://wildfly.org/news/2026/12/03/WildFly-42-0-1-is-released/
 - version: 42.0.0.Final
+  version_shortname: 42 Final
+  date: 2026-10-22
+  qualifier: Final
+  gpg_key: ed25519/DCA5BDCD
   # Java SE Support: content/posts/2026-10-22-WildFly42Released.adoc
   java_se:
     standard:
@@ -77,10 +81,6 @@
     preview:
       recommended: "25"
       qualified: ["17", "21", "25"]
-  version_shortname: 42 Final
-  date: 2026-10-22
-  qualifier: Final
-  gpg_key: ed25519/DCA5BDCD
   link:
     - name: WildFly Distribution
       items:
@@ -201,6 +201,10 @@
         - format: Notes
           url: /news/2026/10/08/New-WildFly-42-Beta-release/
 - version: 41.0.1.Final
+  version_shortname: 41.0.1.Final
+  date: 2026-08-27
+  qualifier: Final
+  gpg_key: ed25519/E85C11F6
   # Java SE Support: content/posts/2026-07-16-WildFly41Released.adoc
   java_se:
     standard:
@@ -209,10 +213,6 @@
     preview:
       recommended: "25"
       qualified: ["17", "21", "25"]
-  version_shortname: 41.0.1.Final
-  date: 2026-08-27
-  qualifier: Final
-  gpg_key: ed25519/E85C11F6
   link:
     - name: WildFly Distribution
       items:
@@ -285,6 +285,10 @@
         - format: Notes
           url: https://redhat.atlassian.net/projects/WFLY/versions/108246/tab/release-report-all-issues
 - version: 41.0.0.Final
+  version_shortname: 41 Final
+  date: 2026-07-16
+  qualifier: Final
+  gpg_key: ed25519/DCA5BDCD
   # Java SE Support: content/posts/2026-07-16-WildFly41Released.adoc
   java_se:
     standard:
@@ -293,10 +297,6 @@
     preview:
       recommended: "25"
       qualified: ["17", "21", "25"]
-  version_shortname: 41 Final
-  date: 2026-07-16
-  qualifier: Final
-  gpg_key: ed25519/DCA5BDCD
   link:
     - name: WildFly Distribution
       items:
@@ -445,6 +445,10 @@
         - format: Notes
           url: /news/2026/06/26/New-WildFly-41-Beta-release/
 - version: 40.0.1.Final
+  version_shortname: 40.0.1.Final
+  date: 2026-06-19
+  qualifier: Final
+  gpg_key: ed25519/E85C11F6
   # Java SE Support: content/posts/2026-05-21-WildFly40Released.adoc
   java_se:
     standard:
@@ -453,10 +457,6 @@
     preview:
       recommended: "25"
       qualified: ["17", "21", "25"]
-  version_shortname: 40.0.1.Final
-  date: 2026-06-19
-  qualifier: Final
-  gpg_key: ed25519/E85C11F6
   link:
     - name: WildFly Distribution
       items:
@@ -529,6 +529,10 @@
         - format: Notes
           url: https://github.com/wildfly/wildfly/releases/tag/40.0.1.Final
 - version: 40.0.0.Final
+  version_shortname: 40 Final
+  date: 2026-05-21
+  qualifier: Final
+  gpg_key: ed25519/E85C11F6
   # Java SE Support: content/posts/2026-05-21-WildFly40Released.adoc
   java_se:
     standard:
@@ -537,10 +541,6 @@
     preview:
       recommended: "25"
       qualified: ["17", "21", "25"]
-  version_shortname: 40 Final
-  date: 2026-05-21
-  qualifier: Final
-  gpg_key: ed25519/E85C11F6
   link:
     - name: WildFly Distribution
       items:
@@ -613,6 +613,10 @@
         - format: Notes
           url: https://wildfly.org/news/2026/05/21/WildFly40Released/
 - version: 39.0.1.Final
+  version_shortname: 39.0.1.Final
+  date: 2026-02-12
+  qualifier: Final
+  gpg_key: rsa4096/39B3A8E7
   # Java SE Support: content/posts/2026-01-16-WildFly39Released.adoc
   java_se:
     standard:
@@ -621,10 +625,6 @@
     preview:
       recommended: "21"
       qualified: ["17", "21"]
-  version_shortname: 39.0.1.Final
-  date: 2026-02-12
-  qualifier: Final
-  gpg_key: rsa4096/39B3A8E7
   link:
     - name: WildFly Distribution
       items:
@@ -683,6 +683,10 @@
         - format: Notes
           url: /news/2026/02/12/WildFly-39-0-1-is-released/
 - version: 39.0.0.Final
+  version_shortname: 39 Final
+  date: 2026-01-16
+  qualifier: Final
+  gpg_key: rsa4096/39B3A8E7
   # Java SE Support: content/posts/2026-01-16-WildFly39Released.adoc
   java_se:
     standard:
@@ -691,10 +695,6 @@
     preview:
       recommended: "21"
       qualified: ["17", "21"]
-  version_shortname: 39 Final
-  date: 2026-01-16
-  qualifier: Final
-  gpg_key: rsa4096/39B3A8E7
   link:
     - name: WildFly Distribution
       items:
@@ -753,6 +753,10 @@
         - format: Notes
           url: https://wildfly.org/news/2026/01/16/WildFly39Released/
 - version: 38.0.1.Final
+  version_shortname: 38.0.1.Final
+  date: 2025-11-17
+  qualifier: Final
+  gpg_key: ed25519/7792AFBEB39D5EB4
   # Java SE Support: content/posts/2025-10-16-WildFly38Released.adoc
   java_se:
     standard:
@@ -761,10 +765,6 @@
     preview:
       recommended: "21"
       qualified: ["17", "21"]
-  version_shortname: 38.0.1.Final
-  date: 2025-11-17
-  qualifier: Final
-  gpg_key: ed25519/7792AFBEB39D5EB4
   link:
     - name: WildFly Distribution
       items:
@@ -823,6 +823,10 @@
         - format: Notes
           url: https://wildfly.org/news/2025/11/17/WildFly-38-0-1-is-released/
 - version: 38.0.0.Final
+  version_shortname: 38 Final
+  date: 2025-10-16
+  qualifier: Final
+  gpg_key: ed25519/DCA5BDCD
   # Java SE Support: content/posts/2025-10-16-WildFly38Released.adoc
   java_se:
     standard:
@@ -831,10 +835,6 @@
     preview:
       recommended: "21"
       qualified: ["17", "21"]
-  version_shortname: 38 Final
-  date: 2025-10-16
-  qualifier: Final
-  gpg_key: ed25519/DCA5BDCD
   link:
     - name: WildFly Distribution
       items:
@@ -893,6 +893,10 @@
         - format: Notes
           url: https://wildfly.org/news/2025/10/16/WildFly38Released/
 - version: 37.0.1.Final
+  version_shortname: 37.0.1.Final
+  date: 2025-09-04
+  qualifier: Final
+  gpg_key: rsa4096/5ADC5697
   # Java SE Support: content/posts/2025-08-04-WildFly37Released.adoc
   java_se:
     standard:
@@ -901,10 +905,6 @@
     preview:
       recommended: "21"
       qualified: ["17", "21"]
-  version_shortname: 37.0.1.Final
-  date: 2025-09-04
-  qualifier: Final
-  gpg_key: rsa4096/5ADC5697
   link:
     - name: WildFly Distribution
       items:
@@ -963,6 +963,10 @@
         - format: Notes
           url: https://wildfly.org/news/2025/09/04/WildFly3701-Released/
 - version: 37.0.0.Final
+  version_shortname: 37 Final
+  date: 2025-08-01
+  qualifier: Final
+  gpg_key: ed25519/DCA5BDCD
   # Java SE Support: content/posts/2025-08-04-WildFly37Released.adoc
   java_se:
     standard:
@@ -971,10 +975,6 @@
     preview:
       recommended: "21"
       qualified: ["17", "21"]
-  version_shortname: 37 Final
-  date: 2025-08-01
-  qualifier: Final
-  gpg_key: ed25519/DCA5BDCD
   link:
     - name: WildFly Distribution
       items:
