@@ -9,21 +9,22 @@ aliases: [/guides/security-oidc-elytron-manual.html]
 include::../../templates/partials/guides/attributes.adoc[]
 :prerequisites-time: 20
 
-WildFly can secure applications with OpenID Connect (OIDC) using the `elytron-oidc-client` subsystem and deployment descriptors, which is the typical approach. For more advanced control where you need to configure elytron subsystem resources as well—such as combining OIDC with other authentication mechanisms and security realms, you have to configure OIDC in the Elytron subsystem. This guide shows how to do that.
+WildFly can secure applications with OpenID Connect (OIDC) using the `elytron-oidc-client` subsystem and deployment descriptors, which is the typical approach. For more advanced control where you need to configure `elytron` subsystem resources as well, such as combining OIDC with other authentication mechanisms and security realms, you have to configure OIDC in the `elytron` subsystem. This guide shows how to do that.
 
 include::../../templates/partials/guides/prerequisites.adoc[]
 * A WildFly installation that includes the Elytron HTTP OIDC module (e.g. provisioned with the `elytron-oidc-client` Galleon layer or equivalent)
 * An OpenID Connect provider (e.g. Keycloak) configured with a client for your application
 
-== Note
+[NOTE]
+====
+Use this manual configuration approach if you need to combine OIDC configuration with other resources in the `elytron` subsystem.
 
-Use this manual configuration approach if you need to combine with other elytron subsystem resources.
-
-This approach is not recommended if a deployment-level or elytron-oidc-client subsystem configuration is sufficient and no elytron subsystem configuration is needed.
+This approach is not recommended if a deployment-level or `elytron-oidc-client` subsystem configuration is sufficient and no `elytron` subsystem configuration is needed.
+====
 
 == Server configuration changes
 
-The following steps enable the OIDC mechanism using the *Elytron subsystem*.
+The following steps enable the OIDC mechanism using the `elytron` subsystem.
 
 === Configure an OIDC realm
 
@@ -62,18 +63,39 @@ The following steps enable the OIDC mechanism using the *Elytron subsystem*.
 
 == Application changes
 
-This approach requires use of *oidc.json* file (to configure OIDC provider settings) that will be included in your WAR deployment's WEB-INF folder. Inability to use the elytron oidc client subsystem configuration is a limitation of this approach.
+This manual configuration approach requires the use of an *oidc.json* file (to configure OIDC provider settings) that will be included in your WAR deployment's `WEB-INF` folder. The inability to use the `elytron-oidc-client` subsystem configuration is a limitation of this approach.
 
-[WARNING]
-====
-When configuring OIDC manually through the Elytron subsystem, including when migrating from `elytron-oidc-client` subsystem integration:
+=== Create the oidc.json file
+
+Create a `WEB-INF/oidc.json` file in your application that describes how the application connects to your OIDC provider. For example, for a public client registered with a Keycloak realm named `myrealm`:
+
+[source,json]
+----
+{
+    "client-id": "my-app",
+    "provider-url": "http://localhost:8180/realms/myrealm",
+    "public-client": true,
+    "principal-attribute": "preferred_username",
+    "ssl-required": "EXTERNAL"
+}
+----
+
+Adjust the values for your OIDC provider and client. See the https://docs.wildfly.org/{wildfly-version}/Admin_Guide.html#configuration[WildFly Admin Guide] for the full list of supported configuration attributes.
+
+=== Avoid other OIDC configuration for the application
+
+When the OIDC mechanism is configured manually in the `elytron` subsystem, the application must not also be configured for OIDC in any other way. This applies in particular when migrating an application that was previously secured using the `elytron-oidc-client` subsystem. To use the manual configuration:
 
 * Omit the OIDC `<login-config>` from `WEB-INF/web.xml`. If it contains `<auth-method>OIDC</auth-method>`, remove that login configuration so the mapped HTTP authentication factory can select the mechanism.
 * Remove any matching `secure-deployment` configuration in the `elytron-oidc-client` subsystem that would select OIDC for the application.
-* Retain `WEB-INF/oidc.json`, the configuration listener and module dependency described below, and the application's security constraints.
-====
+* Keep the `WEB-INF/oidc.json` file, the configuration listener and module dependency described in the following sections, and the application's security constraints.
 
-The `override-deployment-config=true` setting controls mechanism selection by the mapped HTTP authentication factory. It does not prevent the `elytron-oidc-client` subsystem's earlier deployment processing. If that processing is enabled and either the OIDC login configuration or a matching OIDC `secure-deployment` configuration remains, the subsystem activates OIDC integration and assigns a virtual security domain before Undertow resolves the native Elytron `application-security-domain` mapping. Authentication then bypasses the intended Elytron HTTP authentication factory and security domain.
+The `override-deployment-config=true` setting on the Undertow `application-security-domain` resource created in <<Configure application-security-domain mapping>> controls which mechanism the mapped HTTP authentication factory selects. It does not stop the `elytron-oidc-client` subsystem from processing the deployment first. If that subsystem finds either an OIDC login configuration or a matching `secure-deployment` configuration, it activates its own OIDC integration and assigns a virtual security domain before Undertow resolves the `application-security-domain` mapping. Authentication then bypasses the HTTP authentication factory and security domain you configured in the `elytron` subsystem.
+
+[WARNING]
+====
+Do not leave an OIDC `<login-config>` in `WEB-INF/web.xml` or a matching `secure-deployment` in the `elytron-oidc-client` subsystem. Either one causes authentication to bypass the HTTP authentication factory and security domain configured in the `elytron` subsystem.
+====
 
 === Reference the security domain in jboss-web.xml
 
@@ -121,11 +143,11 @@ Declare the module dependency in `WEB-INF/jboss-deployment-structure.xml` (or `M
 </jboss-deployment-structure>
 ----
 
-== Example of combining OIDC with LDAP security realm and BASIC mechanism
+== Example of combining OIDC with an LDAP security realm and the BASIC mechanism
 
-For this example, you will combine OIDC with another authentication mechanism such as BASIC against an LDAP realm. Below is required to achieve this:
+For this example, you will combine OIDC with another authentication mechanism such as BASIC against an LDAP realm. The following is required to achieve this:
 
-* Add an LDAP `dir-context` and `ldap-realm` in the Elytron subsystem.
+* Add an LDAP `dir-context` and `ldap-realm` in the `elytron` subsystem.
 * Add both custom OIDC and LDAP realms to the security domain and create constant realm mappers for each (e.g. `oidc-mapper` and `ldap-mapper`).
 * Use an aggregate HTTP server mechanism factory that includes both a BASIC-capable factory (e.g. a configurable factory with `silent=true` for BASIC) and the OIDC service-loader factory.
 * In the HTTP authentication factory, set `mechanism-configurations` so that OIDC uses the OIDC realm mapper and BASIC uses the LDAP realm mapper (and the appropriate `mechanism-realm-configurations`).
@@ -160,7 +182,7 @@ Full example CLI commands to combine OIDC with silent BASIC mechanism and an LDA
 /subsystem=undertow/application-security-domain=myDomain:add(http-authentication-factory=myMechanism,override-deployment-config=true)
 ----
 
-Now you can deploy your application containing *oidc.json* to the server.
+Now you can deploy your application containing an *oidc.json* file to the server.
 
 [[references]]
 == References
