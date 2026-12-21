@@ -11,7 +11,7 @@ We're excited to share that we've been working on a next-generation management c
 At its core is https://github.com/hal/foundation[HAL Foundation,window="_blank"] — a shared foundation that provides the building blocks for WildFly's management console implementations.
 Built on top of HAL Foundation, *halOP* (HAL On Premise) is the next-gen management console and will be the successor to the existing HAL management console you know and love.
 
-halOP is a complete rewrite, built from the ground up using modern technologies like Java 21, https://github.com/google/j2cl[J2CL,window="_blank"] (Java to JavaScript transpilation), https://github.com/crysknife-io/crysknife[Crysknife CDI,window="_blank"], https://github.com/patternfly-java/patternfly-java[PatternFly Java,window="_blank"], and https://github.com/hal/elemento[Elemento,window="_blank"].
+halOP is a complete rewrite, built from the ground up using modern technologies like Java 21, https://github.com/google/j2cl[J2CL,window="_blank"] (Java to JavaScript transpilation), https://github.com/crysknife-io/crysknife[Crysknife CDI,window="_blank"], https://github.com/patternfly-java/patternfly-java[PatternFly Java,window="_blank"], and https://elemento-java.github.io/[Elemento,window="_blank"].
 The result is a fresh, modern user experience that makes managing your WildFly instances easier and more enjoyable.
 
 The next-gen management console was also introduced at the https://docs.google.com/document/d/1kjaMGFGtL3MPY58UCJMojLlTzl335DUm1L-P9lYk2HY/edit?tab=t.0[WildFly Community Call on December 18,2025,window="_blank"].
@@ -74,7 +74,7 @@ Working with attributes and operations is now more powerful:
 * Operation filtering by name, signature, and deprecation status
 * Toggleable global operations display
 
-For a full overview of all new features — including screencasts of the statistics task and on-the-fly dependent resource creation — check out the https://github.com/hal/foundation/tree/main/whats-new#readme[What's New,window="_blank"] page.
+For a full overview of all new features — including screencasts of the statistics task and on-the-fly dependent resource creation — check out the https://hal.github.io/foundation/features/overview.html[features,window="_blank"] page.
 
 == What's Already Available
 
@@ -113,7 +113,7 @@ bin/standalone.sh --stability=experimental
 ----
 
 Once the server is running, halOP is available at http://localhost:9990/halop.
-See the https://github.com/hal/foundation#bundled[HAL Foundation README,window="_blank"] for the full provisioning details including the `provision.xml` configuration.
+See https://hal.github.io/foundation/editions/halop.html#provisioned-on-wildfly-feature-pack[provisioning,window="_blank"] for the full details including the https://github.com/hal/foundation/blob/main/op/feature-pack/provision.xml[`provision.xml`,window="_blank"] configuration.
 
 === Standalone Mode
 

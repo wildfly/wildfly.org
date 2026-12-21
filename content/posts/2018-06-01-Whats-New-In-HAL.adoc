@@ -97,4 +97,4 @@ image::hal/monitor-undertow.png[Undertow Listener Statistics]
 
 == Get Involved
 
-If you want to learn more about HAL, head over to https://hal.github.io/. The new website contains both end user and technical documentation. Read about HAL's architecture, building blocks and how you can build, run and debug the console. HAL is an open source project and we love to receive https://hal.github.io/contribute/[contributions] from our community — you!
+If you want to learn more about HAL, head over to https://hal.github.io/. The new website contains both end user and technical documentation. Read about HAL's architecture, building blocks and how you can build, run and debug the console. HAL is an open source project and we love to receive https://github.com/hal/console?tab=contributing-ov-file[contributions] from our community — you!
