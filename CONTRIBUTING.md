@@ -93,7 +93,7 @@ Adding such an entry is simple -- add an adoc file in [content/posts](https://gi
 In the YAML front matter, include an `external-link` attribute with the URL of the external content.
 
 - An [external blog post example](https://github.com/wildfly/wildfly.org/tree/main/content/posts)
-- A [vlog example](https://github.com/wildfly/wildfly.org/tree/main/content/posts2025-08-08-wildfly-gemini-cli.adoc)
+- A [vlog example](https://github.com/wildfly/wildfly.org/tree/main/content/posts/2025-08-08-wildfly-gemini-cli.adoc)
 
 ### Adding a Guide
 
