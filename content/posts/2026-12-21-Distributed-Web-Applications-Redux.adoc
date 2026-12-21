@@ -1,0 +1,35 @@
+---
+layout: post
+title: "Distributed Web Applications, Redux"
+date: 2026-12-21
+tags: article clustering cluster distributed distributable
+synopsis: Check out the first few articles of a multi-part series exploring distributed web applications in WildFly and elsewhere.
+description: Check out the first few articles of a multi-part series exploring distributed web applications in WildFly and elsewhere.
+author: pferraro
+---
+
+The Jakarta Servlet specification describes the HttpSession as the primary mechanism for managing server-side state on behalf of an application user.
+
+Version 2.2, released in 1999, was the first version to describe the requirements and responsibilities of a servlet container implementation when a web application is deployed to multiple servlet containers for the purpose of providing scalability and quality of service features, e.g. failover and load balancing.
+
+Fast-forward a quarter of a century later to the latest version (now 6.1), and the general descriptions and requirements for distributed web applications have changed very little, and there are link:https://github.com/jakartaee/servlet/issues?q=is%3Aissue+state%3Aopen+distributed[many areas of ambiguity].
+
+Additionally, the test compatibility kit (TCK), used to verify that a given container implementation correctly implements the specification, still has no test coverage for distributable web applications.
+
+As a consequence, distributed container implementations can vary dramatically in how they behave, and most importantly, in the availability and consistency of the server-side of an application user between requests.
+
+link:https://github.com/wildfly-clustering/wildfly-clustering-examples/tree/main/servlet/specification.md[This article] is the first in an on-going series that will attempt to elucidate this feature, analysing what the specification says (or does not) about the requirements for both web applications and servlet container implementations:
+
+. link:https://github.com/wildfly-clustering/wildfly-clustering-examples/tree/main/servlet/specification.md[Interpreting the specification]
+. link:https://github.com/wildfly-clustering/wildfly-clustering-examples/tree/main/servlet/concurrency.md[Request concurrency]
+. link:https://github.com/wildfly-clustering/wildfly-clustering-examples/tree/main/servlet/mutability.md[Session attribute mutability]
+. link:https://github.com/wildfly-clustering/wildfly-clustering-examples/tree/main/servlet/affinity.md[Session affinity]
+
+Using link:https://github.com/wildfly-clustering/wildfly-clustering-examples/tree/main/servlet/README.md[an example application and a configurable test harness], we will compare and contrast different servlet containers to see how competently they preserve user state modifications given different usage patterns and under a variety of conditions.
+
+Stay tuned for future sections, including:
+
+* Distributed session management in WildFly, past, present, and future
+* Session attribute marshalling
+* Spring Session
+
