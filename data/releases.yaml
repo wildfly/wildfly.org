@@ -284,9 +284,9 @@
         - format: Git Tag
           url: https://github.com/wildfly/quickstart/tree/41.0.1.Final
         - format: zip
-          url: https://github.com/wildfly/quickstart/releases/download/41.0.1.Final/wildfly-41.0.1.Final-quickstarts.zip
+          url: https://github.com/wildfly/quickstart/releases/download/41.0.1.Final-SP1/wildfly-41.0.1.Final-quickstarts.zip
           checksum: SHA-1
-          checksum_url: https://github.com/wildfly/quickstart/releases/download/41.0.1.Final/wildfly-41.0.1.Final-quickstarts.zip.sha1
+          checksum_url: https://github.com/wildfly/quickstart/releases/download/41.0.1.Final-SP1/wildfly-41.0.1.Final-quickstarts.zip.sha1
     - name: Release Notes
       items:
         - format: Notes
@@ -3694,12 +3694,12 @@
      items:
        - format: zip
          size: 41 MB
-         url: https://download.jboss.org/wildfly/15.0.0.Final/servlet/wildfly-servlet-15.0.1.Final.zip
+         url: https://download.jboss.org/wildfly/15.0.1.Final/servlet/wildfly-servlet-15.0.1.Final.zip
          checksum: sha-1
          checksum_url: https://download.jboss.org/wildfly/15.0.1.Final/servlet/wildfly-servlet-15.0.1.Final.zip.sha1
        - format: tgz
          size: 41 MB
-         url: https://download.jboss.org/wildfly/15.0.0.Final/servlet/wildfly-servlet-15.0.1.Final.tar.gz
+         url: https://download.jboss.org/wildfly/15.0.1.Final/servlet/wildfly-servlet-15.0.1.Final.tar.gz
          checksum: sha-1
          checksum_url: https://download.jboss.org/wildfly/15.0.1.Final/servlet/wildfly-servlet-15.0.1.Final.tar.gz.sha1
    - name: Application Server Source Code
@@ -3707,12 +3707,12 @@
      items:
        - format: zip
          size: 36 MB
-         url: https://download.jboss.org/wildfly/15.0.0.Final/wildfly-15.0.1.Final-src.zip
+         url: https://download.jboss.org/wildfly/15.0.1.Final/wildfly-15.0.1.Final-src.zip
          checksum: sha-1
          checksum_url: https://download.jboss.org/wildfly/15.0.1.Final/wildfly-15.0.1.Final-src.zip.sha1
        - format: tgz
          size: 23 MB
-         url: https://download.jboss.org/wildfly/15.0.0.Final/wildfly-15.0.1.Final-src.tar.gz
+         url: https://download.jboss.org/wildfly/15.0.1.Final/wildfly-15.0.1.Final-src.tar.gz
          checksum: sha-1
          checksum_url: https://download.jboss.org/wildfly/15.0.1.Final/wildfly-15.0.1.Final-src.tar.gz.sha1
    - name: Quick Start Source Code
@@ -3883,7 +3883,7 @@
    - name: Release Notes
      items:
        - format: Notes
-         url: https://wildfly.org/news/2018/05/30/WildFly13-Final-Released/
+         url: https://wildfly.org/news/2018/05/31/WildFly13-Final-Released/
 - version: 12.0.0.Final
   version_shortname: 12
   date: 2018-02-28
@@ -3923,7 +3923,7 @@
    - name: Release Notes
      items:
        - format: Notes
-         url: https://wildfly.org/news/2018/02/28/WildFly12-Final-Released/
+         url: https://wildfly.org/news/2018/03/01/WildFly12-Final-Released/
 - version: 11.0.0.Final
   version_shortname: 11
   date: 2017-10-23
@@ -3963,7 +3963,7 @@
    - name: Release Notes
      items:
        - format: Notes
-         url: https://wildfly.org/news/2017/10/23/WildFly11-Final-Released/
+         url: https://wildfly.org/news/2017/10/24/WildFly11-Final-Released/
 - version: 10.1.0.Final
   version_shortname: 10
   date: 2016-08-19
@@ -4047,7 +4047,7 @@
      licence:
      items:
        - format: Notes
-         url: https://wildfly.org/news/2016/01/29/WildFly10-Released/
+         url: https://wildfly.org/news/2016/01/30/WildFly10-Released/
 - version: 9.0.2.Final
   version_shortname: 9
   date: 2015-10-26
@@ -4254,7 +4254,7 @@
      licence: LGPL
      items:
        - format: Notes
-         url: https://wildfly.org/news/2014/11/20/WildFly82-Final-Released
+         url: https://wildfly.org/news/2014/11/21/WildFly82-Final-Released/
 - version: 8.1.0.Final
   version_shortname: 8
   date: 2014-05-30
@@ -4287,7 +4287,7 @@
      licence:
      items:
        - format: Notes
-         url: https://community.jboss.org/wiki/WildFly810FinalReleaseNotes
+         url: https://web.archive.org/web/20160116071845/https://community.jboss.org/wiki/WildFly810FinalReleaseNotes
 - version: 8.0.0.Final
   version_shortname: 8
   date: 2014-02-11
@@ -4314,4 +4314,4 @@
      licence:
      items:
        - format: Notes
-         url: https://wildfly.org/news/2014/02/11/WildFly8-Final-Released/
+         url: https://wildfly.org/news/2014/02/12/WildFly8-Final-Released/
