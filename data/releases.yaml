@@ -3,6 +3,13 @@
   date: 2026-12-17
   qualifier: Beta
   gpg_key: nistp384/C55D797425EE5359
+  java_se:
+    standard:
+      recommended: "25"
+      qualified: ["17", "21", "25"]
+    preview:
+      recommended: "25"
+      qualified: ["17", "21", "25"]
   link:
     - name: WildFly Distribution
       items:
