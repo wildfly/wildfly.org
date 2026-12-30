@@ -1,0 +1,10 @@
+---
+layout: post
+title: "What's new in MicroProfile JWT 2.2"
+date: 2026-12-18
+tags: microprofile jwt security wildfly smallrye
+synopsis: MicroProfile JWT 2.2 changes what happens when no signature algorithm is configured. Here is what changes, what stays the same, and where it landed in WildFly.
+description: MicroProfile JWT 2.2 changes what happens when no signature algorithm is configured. Here is what changes, what stays the same, and where it landed in WildFly.
+author: rawojeda
+external_link: https://wildfly-security.github.io/wildfly-elytron/blog/what-s-new-in-microprofile-jwt-2-2/
+---

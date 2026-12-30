@@ -273,3 +273,8 @@
   name: "Lin Gao"
   location: "Beijing"
   occupation: "Senior Software Engineer"
+- id: "rawojeda"
+  name: "Raul Ojeda Robles"
+  bio: "https://github.com/rawojeda"
+  location: "Dublin, Ireland"
+  occupation: "Software Engineer"
